@@ -126,7 +126,7 @@ def main() -> None:
 
                 _draw(frame, strokes, current, results, pen_down, message)
                 cv2.imshow("record strokes", frame)
-                key = normalize_key(cv2.waitKey(1))
+                key = normalize_key(cv2.waitKeyEx(1))
 
                 if key in (ord("q"), 27):
                     break

@@ -67,11 +67,12 @@ _HANGUL_TO_LATIN = dict(
 
 
 def normalize_key(code: int) -> int:
-    """`cv2.waitKey` 값을 눌린 키의 영문 문자 코드로 바꾼다. 아무 키도 안 눌렸으면 -1.
+    """`cv2.waitKeyEx` 값을 눌린 키의 영문 문자 코드로 바꾼다. 아무 키도 안 눌렸으면 -1.
 
-    한글 입력 상태에서는 waitKey가 한글 자모(예: r -> 'ㄱ' U+3131)를 돌려준다.
-    흔히 쓰는 `& 0xFF`로 자르면 'ㄱ'이 '1'(0x31)이 되어 엉뚱한 키로 처리되므로,
+    한글 입력 상태에서는 키 값이 한글 자모(예: r -> 'ㄱ' U+3131)로 들어온다.
+    `& 0xFF`로 자르면 'ㄱ'이 '1'(0x31)이 되어 엉뚱한 키로 처리되므로,
     자모는 같은 자리의 영문 키로 바꾸고 나머지만 아래 8비트를 쓴다.
+    `cv2.waitKey`는 이미 아래 8비트로 잘라서 돌려주므로 반드시 `waitKeyEx` 값을 넘긴다.
     """
     if code < 0:
         return -1
@@ -207,7 +208,7 @@ def run(config: AppConfig) -> None:
                     "Air Canvas", renderer.render(frame, pipeline.canvas.strokes, pipeline.results)
                 )
 
-                key = normalize_key(cv2.waitKey(1))
+                key = normalize_key(cv2.waitKeyEx(1))
                 if key in (ord("q"), 27):
                     break
                 if key in key_commands:
