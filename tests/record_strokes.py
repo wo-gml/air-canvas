@@ -25,6 +25,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from air_canvas.app import normalize_key
 from air_canvas.config import AppConfig
 from air_canvas.core.types import INDEX_TIP, Point, RecognitionResult, ShapeKind, Stroke
 from air_canvas.recognition import ShapeRecognizer
@@ -125,7 +126,7 @@ def main() -> None:
 
                 _draw(frame, strokes, current, results, pen_down, message)
                 cv2.imshow("record strokes", frame)
-                key = cv2.waitKey(1) & 0xFF
+                key = normalize_key(cv2.waitKeyEx(1))
 
                 if key in (ord("q"), 27):
                     break
