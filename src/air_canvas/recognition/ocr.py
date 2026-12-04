@@ -5,10 +5,13 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Sequence
 
 from air_canvas.config import RecognitionConfig
 from air_canvas.core.types import RecognitionResult, Stroke
+
+logger = logging.getLogger(__name__)
 
 
 class HFTextRecognizer:
@@ -25,6 +28,12 @@ class HFTextRecognizer:
         self.config = config
         self._model = None
         self._processor = None
+        self._warned = False
 
     def recognize(self, strokes: Sequence[Stroke]) -> list[RecognitionResult]:
-        raise NotImplementedError("TODO(팀원 B): Hugging Face OCR 추론")
+        # 구현 전까지는 글자를 인식하지 않는다. 예외를 던지면 인식 제스처 때 앱 전체가 멈추므로
+        # 경고만 한 번 남기고 빈 결과를 돌려준다 (도형 인식은 그대로 동작).
+        if not self._warned:
+            logger.warning("OCR은 아직 구현되지 않아 글자는 인식하지 않습니다 (도형만 인식).")
+            self._warned = True
+        return []
