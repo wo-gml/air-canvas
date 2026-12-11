@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/ce870ba9-eeb9-4edd-bf34-b71e0c9b7d87
+
 # Air Canvas ✋🖊️
 
 손동작으로 그리는 AI 스마트 화이트보드 (Gesture-to-Image / Code Canvas)
@@ -155,3 +159,6 @@ pytest                             # 테스트
 사용하는 외부 모델의 라이선스는 각 모델 카드를 따릅니다.
 - MediaPipe Hand Landmarker: Apache-2.0
 - Hugging Face OCR 모델: 사용하는 모델 카드에서 확인 후 여기에 기재
+## 🎬 Demo Video
+
+https://github.com/user-attachments/assets/실제-업로드된-영상-ID
